@@ -1,39 +1,49 @@
-public class Código7 {
+import java.util.HashMap;//Se importa el scanner
+import java.util.Scanner; //Se importa el HashMap
 
-    Scanner s = new Scanner();
+/*Se solicita que se ingrese un país y se responderá con la capital, si el paí y si capital no están registrados 
+ se muestra un mensaje para introducir el nuevo dato y queda registrado,
+  se termina el ciclo cuando al preguntar el país la respuesta sea salir*/
 
-    HashMap<Byte, Double> ca = new HashMap<>();
+public class Codigo7 {//Se elimina el acento del nombre de clase
+	
+	public static void main(String[] args) {
+    Scanner s = new Scanner(System.in);//Se indica que se va a escanear
 
-    capitales.put("Canadá", "Otawwa");
-    capitales.put("Estados Unidos", "Washington DC");
-    capitales.put("México", "México DF");
-    capitales.put("Belice", "Belmopán");
-    capitales.put("Costa rica", "San José");
-    capitales.put("El Salvador");
-    capitales.put("Guatemala", "Ciudad de Guatemala");
-    capitales.put("Honduras", "Tegucigalpa");
-    capitales.put("Nicaragua", "Managua");
-    capitales.put("Panamá", "Panamá");
+    HashMap<String, String> capital = new HashMap<>(); //Se corrigen los valores del HashMap y capital
+
+    capital.put("Canadá", "Ottawa"); //Se corrige Ottawa
+    capital.put("Estados Unidos", "Washington DC");
+    capital.put("México", "Ciudad de México"); //Se corrige a Ciudad de México
+    capital.put("Belice", "Belmopán");
+    capital.put("Costa Rica", "San José"); //Se corrige la R
+    capital.put("El Salvador", "San Salvador");//Se agrega la capital
+    capital.put("Guatemala", "Ciudad de Guatemala");
+    capital.put("Honduras", "Tegucigalpa");
+    capital.put("Nicaragua", "Managua");
+    capital.put("Panamá", "Panamá");
    
-    Sting c = "";
+    String c = "";//Se corrige el tipo de dato
 
     do {
-      System.in.print("Escribe el nombre de un país y te diré su capital: ");
-      c = s.nextDouble();
+      System.out.print("Escribe el nombre de un país y te diré su capital: ");//Se corrige el system.in por system.out
+      c = s.nextLine();//Se corrige el tipo de dato 
       
-      if (!c.equal("salir")) {
-        if (ca.containsValue(c)) {
-          System.print("La capital de " + c);
-          System.out.println(" es " + ca.put(c));
+      if (!c.equals("salir")) {
+        if (capital.containsKey(c)) { //Se corrige ca por capital y Value por Key
+          System.out.print("La capital de " + c);//Se agrega el out 
+          System.out.println(" es " + capital.get(c));//Se cambia put por get y ca por capital
         } else {
           System.out.print("No conozco la respuesta ");
           System.out.print("¿cuál es la capital de " + c + "?: ");
           String ca = s.nextLine();
-          ca.put(c, ca);
+          capital.put(c, ca); //Se corrige ca
           System.out.println("Gracias por enseñarme nuevas capitales");
         }
       }
-    } wile (!c.equals("salir");
+    } while (!c.equals("salir")); //Se corrige el while y se cierra el paréntesis
+    
+    s.close();//Se cierra el scanner
   }
 
 }
